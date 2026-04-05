@@ -1,0 +1,270 @@
+<html lang="es" style="scroll-behavior: smooth;"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bar vi | Cata de Vinos y Gastronomía en Madrid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Inter', sans-serif;" class="bg-white text-zinc-900 antialiased overflow-x-hidden selection:bg-zinc-200 selection:text-zinc-900">
+
+    <!-- Navbar -->
+    <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-500 border-b border-transparent bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="h-16 flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-8 h-8 bg-zinc-900 rounded-md flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-sm">
+                        <span class="text-white text-xs font-medium">vi</span>
+                    </div>
+                    <span class="font-medium tracking-tight text-zinc-900 text-sm">bar vi</span>
+                </a>
+                
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#concepto" class="text-sm font-light text-zinc-500 hover:text-zinc-900 transition-colors">Concepto</a>
+                    <a href="#cata" class="text-sm font-light text-zinc-500 hover:text-zinc-900 transition-colors">Cata</a>
+                    <a href="#carta" class="text-sm font-light text-zinc-500 hover:text-zinc-900 transition-colors">Carta</a>
+                    <a href="#contacto" class="text-sm font-light text-zinc-500 hover:text-zinc-900 transition-colors">Contacto</a>
+                </div>
+
+                <div class="flex items-center gap-4 text-sm">
+                    <button class="hidden lg:block text-zinc-400 hover:text-zinc-900 transition-colors font-light">EN</button>
+                    <button onclick="toggleModal()" class="hidden lg:flex bg-zinc-900 text-white px-5 py-2.5 rounded-md font-medium hover:bg-zinc-800 transition-colors shadow-sm items-center gap-2">
+                        Reservar
+                    </button>
+                    <button class="lg:hidden text-zinc-900 p-1" onclick="toggleMobileMenu()">
+                        <iconify-icon icon="solar:hamburger-menu-linear" width="24" style="stroke-width:1.5"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white hidden flex-col items-center justify-center gap-8" style="opacity: 0; transition: opacity 0.3s ease;">
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-zinc-400 hover:text-zinc-900 transition-colors">
+            <iconify-icon icon="solar:close-circle-linear" width="28" style="stroke-width:1.5"></iconify-icon>
+        </button>
+        <a href="#concepto" onclick="toggleMobileMenu()" class="text-2xl tracking-tight font-medium text-zinc-900">Concepto</a>
+        <a href="#cata" onclick="toggleMobileMenu()" class="text-2xl tracking-tight font-medium text-zinc-900">Cata</a>
+        <a href="#carta" onclick="toggleMobileMenu()" class="text-2xl tracking-tight font-medium text-zinc-900">Carta</a>
+        <a href="#contacto" onclick="toggleMobileMenu()" class="text-2xl tracking-tight font-medium text-zinc-900">Contacto</a>
+        <div class="mt-4">
+            <button onclick="toggleMobileMenu(); toggleModal()" class="px-8 py-3 bg-zinc-900 text-white rounded-md text-sm font-medium shadow-sm">Reservar mesa</button>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6 overflow-hidden max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="z-10 relative">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-200 bg-zinc-50 mb-8" data-reveal="">
+                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-900"></span>
+                    <span class="text-xs text-zinc-600 font-medium">Nueva carta de temporada · Madrid</span>
+                </div>
+                <h1 class="text-5xl md:text-6xl lg:text-7xl tracking-tight text-zinc-900 font-medium leading-tight mb-6" data-reveal="" data-delay="100ms">
+                    El arte de la <br>
+                    <span class="text-zinc-400">cata moderna.</span>
+                </h1>
+                <p class="text-lg text-zinc-500 max-w-md font-light mb-10 leading-relaxed" data-reveal="" data-delay="200ms">
+                    Descubre bar vi, un espacio minimalista en el corazón de Madrid dedicado a vinos de mínima intervención y gastronomía de autor.
+                </p>
+                <div class="flex items-center gap-4" data-reveal="" data-delay="300ms">
+                    <button onclick="toggleModal()" class="bg-zinc-900 text-white px-6 py-3 rounded-md text-sm hover:bg-zinc-800 transition-all shadow-sm flex items-center gap-2 group font-medium">
+                        Reservar mesa
+                        <iconify-icon icon="solar:arrow-right-linear" width="16" class="group-hover:translate-x-1 transition-transform" style="stroke-width:1.5"></iconify-icon>
+                    </button>
+                    <a href="#carta" class="px-6 py-3 rounded-md text-sm text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 transition-colors font-medium border border-transparent hover:border-zinc-200">
+                        Ver carta
+                    </a>
+                </div>
+            </div>
+            <div class="relative w-full h-[400px] lg:h-[600px] rounded-2xl overflow-hidden border border-zinc-200 shadow-xl shadow-zinc-200/40" data-reveal="" data-delay="200ms">
+                <img src="https://images.unsplash.com/photo-1559564484-e48b3e040ff4?q=80&amp;w=1200" alt="Interior bar vi" class="w-full h-full object-cover">
+                <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Bar -->
+    <div class="border-y border-zinc-100 bg-zinc-50/50">
+        <div class="max-w-7xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-6 text-zinc-500 text-sm font-light">
+            <div class="flex items-center gap-2.5">
+                <iconify-icon icon="solar:leaf-linear" width="18" style="stroke-width:1.5"></iconify-icon>
+                <span>Vinos Naturales</span>
+            </div>
+            <div class="hidden md:block w-px h-4 bg-zinc-200"></div>
+            <div class="flex items-center gap-2.5">
+                <iconify-icon icon="solar:chef-hat-linear" width="18" style="stroke-width:1.5"></iconify-icon>
+                <span>Tapas de Autor</span>
+            </div>
+            <div class="hidden md:block w-px h-4 bg-zinc-200"></div>
+            <div class="flex items-center gap-2.5">
+                <iconify-icon icon="solar:cup-star-linear" width="18" style="stroke-width:1.5"></iconify-icon>
+                <span>Sommelier Experto</span>
+            </div>
+            <div class="hidden lg:block w-px h-4 bg-zinc-200"></div>
+            <div class="flex items-center gap-2.5">
+                <iconify-icon icon="solar:map-point-linear" width="18" style="stroke-width:1.5"></iconify-icon>
+                <span>Barrio de Salamanca, Madrid</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Concepto -->
+    <section id="concepto" class="py-24 lg:py-32 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <div class="space-y-8">
+                <h2 class="text-3xl lg:text-4xl tracking-tight text-zinc-900 font-medium" data-reveal="">
+                    Redefiniendo la <br>tradición vinícola
+                </h2>
+                <div class="space-y-5 text-zinc-500 font-light leading-relaxed text-base lg:text-lg" data-reveal="" data-delay="100ms">
+                    <p>
+                        En bar vi, nos alejamos de los formalismos clásicos para acercarte al vino desde la curiosidad y el disfrute. Nuestro espacio en Madrid está diseñado con líneas puras para que nada distraiga la atención de la copa.
+                    </p>
+                    <p>
+                        Seleccionamos pequeñas producciones de bodegas independientes, enfocándonos en vinos de mínima intervención que expresan verdaderamente su origen y su tierra.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-8 pt-8 border-t border-zinc-100" data-reveal="" data-delay="200ms">
+                    <div>
+                        <div class="text-3xl lg:text-4xl tracking-tight text-zinc-900 font-medium mb-2">200+</div>
+                        <div class="text-xs text-zinc-400 font-medium tracking-wide uppercase">Referencias</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl lg:text-4xl tracking-tight text-zinc-900 font-medium mb-2">100%</div>
+                        <div class="text-xs text-zinc-400 font-medium tracking-wide uppercase">Naturales</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-4 pt-0 sm:pt-12">
+                    <div class="relative h-64 rounded-2xl overflow-hidden border border-zinc-200 group" data-reveal="">
+                        <img src="https://images.unsplash.com/photo-1585553616435-2dc0a54e271d?q=80&amp;w=800" alt="Maridaje" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="relative h-48 rounded-2xl overflow-hidden border border-zinc-200 group" data-reveal="" data-delay="100ms">
+                        <img src="https://images.unsplash.com/photo-1606787620819-8bdf0c44c293?q=80&amp;w=800" alt="Tapas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="relative h-48 rounded-2xl overflow-hidden border border-zinc-200 group" data-reveal="" data-delay="200ms">
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&amp;w=800" alt="Cata" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="relative h-64 rounded-2xl overflow-hidden border border-zinc-200 group" data-reveal="" data-delay="300ms">
+                        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&amp;w=800" alt="Bodega" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cata (Dark Section) -->
+    <section id="cata" class="py-24 lg:py-32 px-6 bg-zinc-950 text-white border-y border-zinc-900">
+        <div class="max-w-7xl mx-auto text-center mb-16 lg:mb-24" data-reveal="">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl border border-zinc-800 bg-zinc-900 mb-6">
+                <iconify-icon icon="solar:glasses-linear" class="text-zinc-400" width="24" style="stroke-width:1.5"></iconify-icon>
+            </div>
+            <h2 class="text-3xl lg:text-4xl tracking-tight font-medium mb-4">La Experiencia de Cata</h2>
+            <p class="text-zinc-400 font-light max-w-xl mx-auto leading-relaxed">Un recorrido sensorial por diferentes terruños, guiado por nuestros sommeliers en un ambiente íntimo y sin pretensiones.</p>
+        </div>
+        
+        <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
+            <div class="p-8 lg:p-10 rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:bg-zinc-900/80 transition-colors" data-reveal="">
+                <div class="text-2xl font-light text-zinc-600 mb-6 tracking-tight">01</div>
+                <h3 class="text-xl tracking-tight font-medium mb-3">Explora</h3>
+                <p class="text-sm text-zinc-400 font-light leading-relaxed">Comenzamos con una selección personalizada basada en tus preferencias, descubriendo joyas ocultas de nuestra bodega.</p>
+            </div>
+            <div class="p-8 lg:p-10 rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:bg-zinc-900/80 transition-colors" data-reveal="" data-delay="100ms">
+                <div class="text-2xl font-light text-zinc-600 mb-6 tracking-tight">02</div>
+                <h3 class="text-xl tracking-tight font-medium mb-3">Degusta</h3>
+                <p class="text-sm text-zinc-400 font-light leading-relaxed">Prueba diferentes añadas y variedades en copas de cristal ultrafino, respetando la temperatura y oxigenación ideal.</p>
+            </div>
+            <div class="p-8 lg:p-10 rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:bg-zinc-900/80 transition-colors" data-reveal="" data-delay="200ms">
+                <div class="text-2xl font-light text-zinc-600 mb-6 tracking-tight">03</div>
+                <h3 class="text-xl tracking-tight font-medium mb-3">Marida</h3>
+                <p class="text-sm text-zinc-400 font-light leading-relaxed">Acompaña cada copa con nuestra selección rotativa de quesos artesanales y pequeñas tapas de mercado.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carta -->
+    <section id="carta" class="py-24 lg:py-32 px-6 bg-zinc-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 lg:mb-20" data-reveal="">
+                <h2 class="text-3xl lg:text-4xl tracking-tight text-zinc-900 font-medium mb-4">Carta de Selección</h2>
+                <p class="text-zinc-500 font-light">Actualizada según la disponibilidad de bodegas y mercado local</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-zinc-200 p-8 lg:p-12 shadow-sm space-y-16" data-reveal="" data-delay="100ms">
+                
+                <!-- Vinos -->
+                <div>
+                    <h3 class="text-lg tracking-tight font-medium text-zinc-900 mb-8 flex items-center gap-3">
+                        <span class="w-8 h-px bg-zinc-200"></span>
+                        Vinos por copa
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="group flex flex-col sm:flex-row sm:justify-between sm:items-baseline border-b border-zinc-100 pb-4 gap-2">
+                            <div>
+                                <h4 class="text-sm font-medium text-zinc-900 group-hover:text-zinc-600 transition-colors">Brisat del Montsant 2022</h4>
+                                <p class="text-xs text-zinc-500 font-light mt-1">Garnacha Blanca · Cataluña · Naranja de mínima intervención</p>
+                            </div>
+                            <span class="text-sm text-zinc-500 font-medium">7€</span>
+                        </div>
+                        <div class="group flex flex-col sm:flex-row sm:justify-between sm:items-baseline border-b border-zinc-100 pb-4 gap-2">
+                            <div>
+                                <h4 class="text-sm font-medium text-zinc-900 group-hover:text-zinc-600 transition-colors">Listán Negro Volcánico 2021</h4>
+                                <p class="text-xs text-zinc-500 font-light mt-1">Listán Negro · Tenerife · Notas minerales y ahumadas</p>
+                            </div>
+                            <span class="text-sm text-zinc-500 font-medium">8.5€</span>
+                        </div>
+                        <div class="group flex flex-col sm:flex-row sm:justify-between sm:items-baseline border-b border-zinc-100 pb-4 gap-2">
+                            <div>
+                                <h4 class="text-sm font-medium text-zinc-900 group-hover:text-zinc-600 transition-colors">Albariño Ancestral</h4>
+                                <p class="text-xs text-zinc-500 font-light mt-1">Albariño · Rías Baixas · Espumoso método pét-nat sin filtrar</p>
+                            </div>
+                            <span class="text-sm text-zinc-500 font-medium">9€</span>
+                        </div>
+                        <div class="group flex flex-col sm:flex-row sm:justify-between sm:items-baseline border-b border-zinc-100 pb-4 gap-2">
+                            <div>
+                                <h4 class="text-sm font-medium text-zinc-900 group-hover:text-zinc-600 transition-colors">Pinot Noir de Altura 2020</h4>
+                                <p class="text-xs text-zinc-500 font-light mt-1">Pinot Noir · Gredos · Fresco, ligero y elegante</p>
+                            </div>
+                            <span class="text-sm text-zinc-500 font-medium">11€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tapas -->
+                <div>
+                    <h3 class="text-lg tracking-tight font-medium text-zinc-900 mb-8 flex items-center gap-3">
+                        <span class="w-8 h-px bg-zinc-200"></span>
+                        Para acompañar
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="group flex flex-col sm:flex-row sm:justify-between sm:items-baseline border-b border-zinc-100 pb-4 gap-2">
+                            <div>
+                                <h4 class="text-sm font-medium text-zinc-900 group-hover:text-zinc-600 transition-colors">Tabla de Quesos Artesanos</h4>
+                                <p class="text-xs text-zinc-500 font-light mt-1">Selección rotativa de 4 quesos crudos, membrillo casero y nueces pecanas</p>
+                            </div>
+                            <span class="text-sm text-zinc-500 font-medium">18€</span>
+                        </div>
+                        <div class="group flex flex-col sm:flex-row sm:justify-between sm:items-baseline border-b border-zinc-100 pb-4 gap-2">
+                            <div>
+                                <h4 class="text-sm font-medium text-zinc-900 group-hover:text-zinc-600 transition-colors">Tartar de Tomate Rosa</h4>
+                                <p class="text-xs text-zinc-500 font-light mt-1">Alcaparras, mostaza antigua, cebolleta y tostadas de masa madre</p>
+                            </div>
+                            <span class="text-sm text-zinc-500 font-medium">14€</span>
+                        </div>
+                        <div class="group flex flex-col sm:flex-row sm:justify-between sm:items-baseline border-b border-zinc-100 pb-4 gap-2">
+                            <div>
+                                <h4 class="text-sm font-medium text-zinc-900 group-hover:text-zinc-600 transition-colors">Cecina de León IGP</h4>
+                                <p class="text-xs text-zinc-500 font-light mt-1">Curación de 24 meses, cortada a cuchillo con aceite de oliva virgen extra</p>
+                            </div>
+                            <span class="text-sm text-zinc-500 font-medium">16€</span>
+                        </div>
+                        <div class="group flex flex-col sm:flex-row sm:justify-between sm:items-baseline border-b border-zinc-100 pb-4 gap-2">
+                            <div>
+                                <h4 class="text-sm font-m
